@@ -99,3 +99,12 @@ lactobacillus lives in human
 * Relation operator is case-insensitive.
 * A single space may be inserted in the relation name.
 * Use a phrase query to search for documents that contain the name of the relation.
+
+## Expansion inhibition
+
+```
+[bacteria]
+[human or mouse]
+```
+
+* Expansion is turned off between square brackets.

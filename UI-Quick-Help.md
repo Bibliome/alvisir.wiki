@@ -1,6 +1,6 @@
 # UI Quick Help
 
-1. Query box: type your query here, see Query syntax
+1. Query box: type your query here, see [[Query Syntax]]
 2. Ontology browser: build your query using concepts from an ontology
 3. Document snippet: each color indicates a distinct element of your query
 4. Document facets: frequency of terms of interest in the document, click to refine your query

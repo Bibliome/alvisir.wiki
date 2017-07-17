@@ -146,13 +146,49 @@ Specify the expansion parameters for `TYPE` entities.
   upper-case="UPPER"
   lower-case="LOWER"
 
-  cutoff="CUTOFF"
-  max-facets="MAX"
-  sort="SORT"
-
   query-type="QTYPE"
   query-field="QFIELD"
   label-query="QLABEL"
-/>
 
+  cutoff="CUTOFF"
+  max-facets="MAX"
+  sort="SORT"
+/>
 ```
+
+### `name` (mandatory)
+
+Name of the facet. The name is displayed on screen.
+
+### `field` (mandatory)
+
+Field or alias from which to extract facet terms.
+
+### `term-prefix` (mandatory)
+
+Prefix of terms to include in facet.
+
+### Facet display options (optional)
+
+#### `regexp` and `group`
+
+`regexp` specifies a regular expression.
+The facet term label is the capturing group specified by `group`.
+If `group` is omitted, then the label is the whole match.
+If the regular expression has no match in the term, then the term is used as is.
+
+#### `capitalize` (boolean)
+
+Capitalize the term.
+
+#### `upper-case` (boolean)
+
+Turn all characters into upper case.
+
+#### `lower-case` (boolean)
+
+Turn all characters into lower case.
+
+### Query refinement options
+
+#### `query-type`

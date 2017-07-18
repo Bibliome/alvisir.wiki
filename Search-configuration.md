@@ -156,6 +156,32 @@ Specify the expansion parameters for `TYPE` entities.
 />
 ```
 
+```xml
+<document-facet
+  name="NAME"
+  field="FIELD"
+  term-prefix="PREFIX"
+
+  regexp="REGEXP"
+  group="GROUP"
+  capitalize="CAPS"
+  upper-case="UPPER"
+  lower-case="LOWER"
+
+  query-type="QTYPE"
+  query-field="QFIELD"
+  label-query="QLABEL"
+
+  cutoff="CUTOFF"
+  max-facets="MAX"
+  sort="SORT"
+/>
+```
+
+`global-facet` produces facets for the response set.
+
+`document-facet` produces facets for each document in the response set.
+
 ### `name` (mandatory)
 
 Name of the facet. The name is displayed on screen.
@@ -168,7 +194,9 @@ Field or alias from which to extract facet terms.
 
 Prefix of terms to include in facet.
 
-### Facet display options (optional)
+### Facet label properties (optional)
+
+These properties control the facet label.
 
 #### `regexp` and `group`
 
@@ -176,6 +204,9 @@ Prefix of terms to include in facet.
 The facet term label is the capturing group specified by `group`.
 If `group` is omitted, then the label is the whole match.
 If the regular expression has no match in the term, then the term is used as is.
+
+If `regexp` is omitted, the label is the canonical form of the expansion of the facet term.
+If the expansion yields no result, then the facet label is equal to the facet term.
 
 #### `capitalize` (boolean)
 
@@ -189,6 +220,67 @@ Turn all characters into upper case.
 
 Turn all characters into lower case.
 
-### Query refinement options
+### Query refinement properties
 
-#### `query-type`
+These properties control how queries are refined when the facet is activated.
+
+#### `query-type` (optional)
+
+Type of the query. This property accepts three values:
+
+* `term`: the facet term is queried as a single term.
+* `prefix`: the facet term is queried as a term prefix.
+* `phrase`: the facet is queried as a phrase.
+
+If omitted, the default query type is `phrase`.
+
+#### `query-field` (mandatory)
+
+Field name or alias where the facet term is searched.
+
+#### `label-query` (boolean)
+
+Query with the facet label instead of the facet term.
+If omitted, then the refinement query uses the facet term.
+
+### Facet list properties
+
+#### `sort` (optional)
+
+Sort criterion for the facets.
+This property accepts two values:
+
+* `term`: number of occurrences of the facet term.
+* `document`: number of documents where the facet term occurs.
+
+If omitted, the default sort criterion is `term`.
+
+#### `cutoff` (number, optional)
+
+Exclude facet terms with lower count than this property.
+The count is specified by `sort`.
+IF omitted the lowest count is `0`.
+
+#### `max-facets` (number, optional)
+
+Only include the number of facet terms specified by this property.
+If omitted, the number of facet terms is unlimited.
+
+## Search counts (optional)
+
+```xml
+<search-counts
+  facets="FACETS"
+  snippets="SNIPPETS"
+/>
+```
+
+### `facets` (number)
+
+Number of documents to scan for global facets.
+If omitted, then scan all documents in the response set: this is not recommended because it may slow down the response.
+
+### `snippets` (number)
+
+Number of snippets to return.
+If omitted, then `10` snippets are produced.

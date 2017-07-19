@@ -1,17 +1,16 @@
 ## Table of Contents
 
-> * [Table of Contents](#Table-of-Contents)
-> * [Single term](#Single-term)
-> * [Phrase](#Phrase)
-> * [Prefix](#Prefix)
-> * [And](#And)
-> * [Or](#Or)
-> * [Not](#Not)
-> * [Field selection](#Field-selection)
-> * [Lexical proximity](#Lexical-proximity)
-> * [Grouping](#Grouping)
-> * [Relations](#Relations)
-> * [Expansion inhibition](#Expansion-inhibition)
+> * [Single term](#28-Single-term)
+> * [Phrase](#42-Phrase)
+> * [Prefix](#54-Prefix)
+> * [And](#65-And)
+> * [Or](#78-Or)
+> * [Not](#87-Not)
+> * [Field selection](#98-Field-selection)
+> * [Lexical proximity](#110-Lexical-proximity)
+> * [Grouping](#122-Grouping)
+> * [Relations](#135-Relations)
+> * [Expansion inhibition](#150-Expansion-inhibition)
 </toc>
 
 
@@ -19,6 +18,13 @@
 
 
 
+
+
+
+
+
+
+<a name="28-Single-term" />
 
 ## Single term
 
@@ -32,6 +38,8 @@ sigma\(K\)
 * Characters that require backslash (`\`) escaping: `( ) [ ] ~ =` and space (` `).
 * any other character does not require escaping.
 
+<a name="42-Phrase" />
+
 ## Phrase
 
 ```
@@ -42,6 +50,8 @@ sigma\(K\)
 * Each phrase is **expanded as a whole**.
 * Retrieved documents contain all terms in the phrase one next to another in the specified order
 
+<a name="54-Prefix" />
+
 ## Prefix
 
 ```
@@ -50,6 +60,8 @@ pharma*
 ```
 
 * Prefixes are **not expanded**.
+
+<a name="65-And" />
 
 ## And
 
@@ -62,12 +74,16 @@ obesity diabetes
 * Operator is case-insensitive.
 * Implicit operator between terms.
 
+<a name="78-Or" />
+
 ## Or
 
 ```
 inhibition or activation
 diabete OR hypertension
 ```
+
+<a name="87-Not" />
 
 ## Not
 
@@ -77,6 +93,8 @@ diabetes NOT obesity
 ```
 
 * Not is a **binary operator**, left operand is mandatory.
+
+<a name="98-Field-selection" />
 
 ## Field selection
 
@@ -88,6 +106,8 @@ kind=a1
 * The default field depends on the search engine instance.
 * Some search engine instances may define alias fields that concatenate other fields.
 
+<a name="110-Lexical-proximity" />
+
 ## Lexical proximity
 
 ```
@@ -97,6 +117,8 @@ particle ~5 diameter
 
 * Operands can be single terms, phrases or prefixes.
 * Field qualifiers are not allowed in `~N` operands.
+
+<a name="122-Grouping" />
 
 ## Grouping
 
@@ -108,6 +130,8 @@ particle ~5 diameter
 ```
 
 * Operator precedence without parentheses: `or` > `and` > `not` > `~N` = `~REL`
+
+<a name="135-Relations" />
 
 ## Relations
 
@@ -121,6 +145,8 @@ lactobacillus lives in human
 * Relation operator is case-insensitive.
 * A single space may be inserted in the relation name.
 * Use a phrase query to search for documents that contain the name of the relation.
+
+<a name="150-Expansion-inhibition" />
 
 ## Expansion inhibition
 

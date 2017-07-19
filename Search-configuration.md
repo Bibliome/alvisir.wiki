@@ -1,3 +1,46 @@
+## Table of Contents
+
+> * [Table of Contents](#Table-of-Contents)
+> * [File structure](#File-structure)
+> * [General properties](#General-properties)
+>   * [`index` (mandatory)](#index-mandatory)
+>   * [`expander-index` (optional)](#expander-index-optional)
+>   * [`default-field` (mandatory)](#default-field-mandatory)
+>   * [`query-expansion` (optional)](#query-expansion-optional)
+> * [Field aliases](#Field-aliases)
+> * [Normalization filters](#Normalization-filters)
+> * [Field fragments](#Field-fragments)
+> * [Mandatory fields](#Mandatory-fields)
+> * [Expansions](#Expansions)
+> * [Facets](#Facets)
+>   * [`name` (mandatory)](#name-mandatory)
+>   * [`field` (mandatory)](#field-mandatory)
+>   * [`term-prefix` (mandatory)](#term-prefix-mandatory)
+>   * [Facet label properties (optional)](#Facet-label-properties-optional)
+>     * [`regexp` and `group`](#regexp-and-group)
+>     * [`capitalize` (boolean)](#capitalize-boolean)
+>     * [`upper-case` (boolean)](#upper-case-boolean)
+>     * [`lower-case` (boolean)](#lower-case-boolean)
+>   * [Query refinement properties](#Query-refinement-properties)
+>     * [`query-type` (optional)](#query-type-optional)
+>     * [`query-field` (mandatory)](#query-field-mandatory)
+>     * [`label-query` (boolean)](#label-query-boolean)
+>   * [Facet list properties](#Facet-list-properties)
+>     * [`sort` (optional)](#sort-optional)
+>     * [`cutoff` (number, optional)](#cutoff-number,-optional)
+>     * [`max-facets` (number, optional)](#max-facets-number,-optional)
+> * [Search counts (optional)](#Search-counts-optional)
+>   * [`facets` (number)](#facets-number)
+>   * [`snippets` (number)](#snippets-number)
+</toc>
+
+
+
+
+
+
+
+
 ## File structure
 
 ```xml

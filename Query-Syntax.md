@@ -1,3 +1,25 @@
+## Table of Contents
+
+> * [Table of Contents](#Table-of-Contents)
+> * [Single term](#Single-term)
+> * [Phrase](#Phrase)
+> * [Prefix](#Prefix)
+> * [And](#And)
+> * [Or](#Or)
+> * [Not](#Not)
+> * [Field selection](#Field-selection)
+> * [Lexical proximity](#Lexical-proximity)
+> * [Grouping](#Grouping)
+> * [Relations](#Relations)
+> * [Expansion inhibition](#Expansion-inhibition)
+</toc>
+
+
+
+
+
+
+
 ## Single term
 
 ```

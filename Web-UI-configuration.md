@@ -286,3 +286,9 @@ They are usually the same.
 * `sublevelnb` is the number of descendant levels, the maximum depth; a leaf class has a value equal to zero; the value must be one unit below the class parent's value.
 
 * `children` is an array containing the nodes representing each chlid (direct subclass) class.
+
+If your initial ontology is expressed in OBO format, then you might use a dedicated script from the *[obo-utils](https://github.com/Bibliome/obo-utils)* repository:
+
+```bash
+obo2json.py --root ROOT_ID ONOT.obo >ONTO.json
+```

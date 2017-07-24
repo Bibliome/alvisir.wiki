@@ -32,7 +32,7 @@ in_toc = False
 in_href = False
 
 for n, line in enumerate(stdin):
-    line = line.strip()
+    line = line.rstrip()
     if in_toc:
         if line == TOC_END:
             in_toc = False

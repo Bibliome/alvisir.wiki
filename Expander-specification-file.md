@@ -278,6 +278,7 @@ All synonyms of a term are contained in the last columns.
     <label>...</label>
     <property name="...">...</property>
 </sorted-horizontal>
+```
 
 <a name="208-normalization" />
 

@@ -43,29 +43,29 @@
 
 ```xml
 <alvisir-search
-index="..."
-expander-index="..."
-default-field="..."
-query-expansion="..."
+    index="..."
+    expander-index="..."
+    default-field="..."
+    query-expansion="..."
 >
 
-<normalization field="...">...</normalization>
+    <normalization field="...">...</normalization>
 
-<field-alias alias="...">
-...
-</field-alias>
+    <field-alias alias="...">
+        ...
+    </field-alias>
 
-<field-fragments field="..." fragments="..."/>
+    <field-fragments field="..." fragments="..."/>
 
-<mandatory-field>...</mandatory-field>
+    <mandatory-field>...</mandatory-field>
 
-<expansion method="path" type="..." max-depth="..." max-sub-paths="..."/>
+    <expansion method="path" type="..." max-depth="..." max-sub-paths="..."/>
 
-<global-facet name="..." term-prefix="..." field="..." sort="..." cutoff="..." max-facets="..."/>
+    <global-facet name="..." term-prefix="..." field="..." sort="..." cutoff="..." max-facets="..."/>
 
-<document-facet name="..." term-prefix="..." field="..." sort="..." label-query="..."/>
+    <document-facet name="..." term-prefix="..." field="..." sort="..." label-query="..."/>
 
-<search-counts facets="..." snippets="..."/>
+    <search-counts facets="..." snippets="..."/>
 </alvisir-search>
 ```
 
@@ -75,10 +75,10 @@ query-expansion="..."
 
 ```xml
 <alvisir-search
-index="..."
-expander-index="..."
-default-field="..."
-query-expansion="..."
+    index="..."
+    expander-index="..."
+    default-field="..."
+    query-expansion="..."
 >
 ```
 
@@ -121,9 +121,9 @@ Query expansion method. This property accepts two values:
 
 ```xml
 <field-alias alias="ALIAS">
-<field>FIELD1</field>
-<field>FIELD2</field>
-...
+    <field>FIELD1</field>
+    <field>FIELD2</field>
+    ...
 </field-alias>
 ```
 
@@ -199,45 +199,45 @@ Specify the expansion parameters for `TYPE` entities.
 
 ```xml
 <global-facet
-name="NAME"
-field="FIELD"
-term-prefix="PREFIX"
+    name="NAME"
+    field="FIELD"
+    term-prefix="PREFIX"
 
-regexp="REGEXP"
-group="GROUP"
-capitalize="CAPS"
-upper-case="UPPER"
-lower-case="LOWER"
+    regexp="REGEXP"
+    group="GROUP"
+    capitalize="CAPS"
+    upper-case="UPPER"
+    lower-case="LOWER"
 
-query-type="QTYPE"
-query-field="QFIELD"
-label-query="QLABEL"
+    query-type="QTYPE"
+    query-field="QFIELD"
+    label-query="QLABEL"
 
-cutoff="CUTOFF"
-max-facets="MAX"
-sort="SORT"
+    cutoff="CUTOFF"
+    max-facets="MAX"
+    sort="SORT"
 />
 ```
 
 ```xml
 <document-facet
-name="NAME"
-field="FIELD"
-term-prefix="PREFIX"
+    name="NAME"
+    field="FIELD"
+    term-prefix="PREFIX"
 
-regexp="REGEXP"
-group="GROUP"
-capitalize="CAPS"
-upper-case="UPPER"
-lower-case="LOWER"
+    regexp="REGEXP"
+    group="GROUP"
+    capitalize="CAPS"
+    upper-case="UPPER"
+    lower-case="LOWER"
 
-query-type="QTYPE"
-query-field="QFIELD"
-label-query="QLABEL"
+    query-type="QTYPE"
+    query-field="QFIELD"
+    label-query="QLABEL"
 
-cutoff="CUTOFF"
-max-facets="MAX"
-sort="SORT"
+    cutoff="CUTOFF"
+    max-facets="MAX"
+    sort="SORT"
 />
 ```
 
@@ -367,8 +367,8 @@ If omitted, the number of facet terms is unlimited.
 
 ```xml
 <search-counts
-facets="FACETS"
-snippets="SNIPPETS"
+    facets="FACETS"
+    snippets="SNIPPETS"
 />
 ```
 

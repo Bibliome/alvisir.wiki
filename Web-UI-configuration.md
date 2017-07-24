@@ -39,21 +39,21 @@
 ```xml
 <alvisir-ui-config>
 
-<alvisir-search filepath="SEARCH.xml" />
+    <alvisir-search filepath="SEARCH.xml" />
 
-<alternate-stylesheet filepath="STYLE.xslt" />
+    <alternate-stylesheet filepath="STYLE.xslt" />
 
-<extra-css filepath="STYLE.css" />
+    <extra-css filepath="STYLE.css" />
 
-<display-params>
-<param name="..." value="..."/>
-...
-</display-params>
+    <display-params>
+        <param name="..." value="..."/>
+        ...
+    </display-params>
 
-<resources>
-<ontology name="..." filepath="ONTO.json" />
-...
-</resources>
+    <resources>
+        <ontology name="..." filepath="ONTO.json" />
+        ...
+    </resources>
 </alvisir-ui-config>
 ```
 
@@ -244,8 +244,8 @@ Header for the response document relevance score.
 
 ```xml
 <ontology
-name="NAME"
-filepath="ONTO.json"
+    name="NAME"
+    filepath="ONTO.json"
 />
 ```
 
@@ -258,19 +258,19 @@ Each class is represented as a node with the following properties:
 
 ```json
 {
-"extid": "...",
-"intid": "...",
-"name": "...",
-"syns": [
-"...",
-"...",
-]
-"descendantnb" : ...,
-"sublevelnb" : ...,
-"children": [
-{ ... },
-{ ... },
-]
+    "extid": "...",
+    "intid": "...",
+    "name": "...",
+    "syns": [
+        "...",
+        "...",
+    ],
+    "descendantnb" : 42,
+    "sublevelnb" : 13,
+    "children": [
+        {  },
+        {  },
+    ]
 }
 ```
 

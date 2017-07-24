@@ -1,13 +1,11 @@
-## [[Home]]
+### [[Home]]
 
-## Help
+### Help
 
-### [[UI Quick Help]]
+* [[UI Quick Help]]
+* [[Query Syntax]]
 
-### [[Query Syntax]]
+### Configuration
 
-## Configuration
-
-### [[Search configuration]]
-
-### [[Web UI configuration]]
+* [[Search configuration]]
+* [[Web UI configuration]]

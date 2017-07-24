@@ -83,3 +83,31 @@ Several properties can be stored.
 Store the ontology sub-tree `root-id` in JSON format as a property.
 The contents of the element is the property name.
 This property can be referenced in the [Web UI configuration](XXX).
+
+## Sorted vertical resource
+
+Sorted-vertical resources are tab-separated tabular text files, in which each line represents a label.
+The label and the identifier are contained each in one specific column.
+
+```xml
+<sorted-vertical
+    normalization="..."
+    source="..."
+    type="..."
+    type-column="..."
+    prefix="..."
+    suffix="..."
+    synonym="..."
+    canonical="..."
+    label="..."
+>
+    <source>...</source>
+    <type>...</type>
+    <type-column>...</type-column>
+    <prefix>...</prefix>
+    <suffix>...<suffix>
+    <synonym>...</synonym>
+    <canonical>...</canonical>
+    <label>...</label>
+    <property name="...">...</property>
+</sorted-vertical>

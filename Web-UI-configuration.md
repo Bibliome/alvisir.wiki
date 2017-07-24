@@ -85,19 +85,31 @@ Display parameters set display details.
 
 <a name="41-logo-png-path" />
 
-### `logo-png-path`
+### `logo-png-path` (optional)
+
+Specify the logo file.
+This file should be a 293x120 PNG image.
 
 <a name="43-background-jgp-path" />
 
 ### `background-jgp-path`
 
+Specify the middle background file.
+This file should be a 8x201 JPEG image.
+
 <a name="45-background-left-jgp-path" />
 
 ### `background-left-jgp-path`
 
+Specify the left background file.
+This file should be a 417x201 JPEG image.
+
 <a name="47-background-right-jgp-path" />
 
 ### `background-right-jgp-path`
+
+Specify the right background file.
+This file should be a 1181x201 JPEG image.
 
 <a name="49-cheatsheet-html-path" />
 

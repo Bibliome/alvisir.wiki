@@ -1,63 +1,63 @@
 ## Table of Contents
 
-> * [File structure](#0-File-structure)
-> * [`alvisir-search`](#23-alvisir-search)
-> * [`alternate-stylesheet`](#29-alternate-stylesheet)
-> * [`extra-css`](#33-extra-css)
-> * [`display-params`](#37-display-params)
->   * [`logo-png-path`](#41-logo-png-path)
->   * [`background-jgp-path`](#43-background-jgp-path)
->   * [`background-left-jgp-path`](#45-background-left-jgp-path)
->   * [`background-right-jgp-path`](#47-background-right-jgp-path)
->   * [`cheatsheet-html-path`](#49-cheatsheet-html-path)
->   * [`title`](#51-title)
->   * [`copyright-owner`](#53-copyright-owner)
->   * [`copyright-years`](#55-copyright-years)
->   * [`about-url`](#57-about-url)
->   * [`search-button-text`](#59-search-button-text)
->   * [`onto-names`](#61-onto-names)
->   * [`subpaths-header`](#63-subpaths-header)
->   * [`synonyms-header`](#65-synonyms-header)
->   * [`title-field`](#67-title-field)
->   * [`title-url-field`](#69-title-url-field)
->   * [`title-url-prefix`](#71-title-url-prefix)
->   * [`doc-field_N`](#73-doc-field_N)
->   * [`doc-field_N-header`](#75-doc-field_N-header)
->   * [`outlink_N-image`](#77-outlink_N-image)
->   * [`outlink_N-hint`](#79-outlink_N-hint)
->   * [`outlink_N-url-field`](#81-outlink_N-url-field)
->   * [`outlink_N-url-prefix`](#83-outlink_N-url-prefix)
->   * [`doc-score-header`](#85-doc-score-header)
-> * [`resources`](#87-resources)
->   * [`ontology`](#89-ontology)
+> * [File structure](#36-File-structure)
+> * [`alvisir-search`](#61-alvisir-search)
+> * [`alternate-stylesheet`](#69-alternate-stylesheet)
+> * [`extra-css`](#75-extra-css)
+> * [`display-params`](#81-display-params)
+>   * [`logo-png-path`](#87-logo-png-path)
+>   * [`background-jgp-path`](#94-background-jgp-path)
+>   * [`background-left-jgp-path`](#101-background-left-jgp-path)
+>   * [`background-right-jgp-path`](#108-background-right-jgp-path)
+>   * [`cheatsheet-html-path`](#115-cheatsheet-html-path)
+>   * [`title`](#122-title)
+>   * [`copyright-owner`](#128-copyright-owner)
+>   * [`copyright-years`](#134-copyright-years)
+>   * [`about-url`](#140-about-url)
+>   * [`search-button-text`](#146-search-button-text)
+>   * [`onto-names`](#152-onto-names)
+>   * [`subpaths-header`](#158-subpaths-header)
+>   * [`synonyms-header`](#164-synonyms-header)
+>   * [`title-field`](#170-title-field)
+>   * [`title-url-prefix`](#176-title-url-prefix)
+>   * [`title-url-field`](#182-title-url-field)
+>   * [`doc-field_N-header`](#188-doc-field_N-header)
+>   * [`doc-field_N`](#194-doc-field_N)
+>   * [`outlink_N-image`](#208-outlink_N-image)
+>   * [`outlink_N-hint`](#214-outlink_N-hint)
+>   * [`outlink_N-url-prefix`](#220-outlink_N-url-prefix)
+>   * [`outlink_N-url-field`](#226-outlink_N-url-field)
+>   * [`doc-score-header`](#232-doc-score-header)
+> * [`resources`](#238-resources)
+>   * [`ontology`](#242-ontology)
 </toc>
 
-<a name="0-File-structure" />
+<a name="36-File-structure" />
 
 ## File structure
 
 ```xml
 <alvisir-ui-config>
 
-    <alvisir-search filepath="SEARCH.xml" />
+<alvisir-search filepath="SEARCH.xml" />
 
-    <alternate-stylesheet filepath="STYLE.xslt" />
+<alternate-stylesheet filepath="STYLE.xslt" />
 
-    <extra-css filepath="STYLE.css" />
+<extra-css filepath="STYLE.css" />
 
-    <display-params>
-        <param name="..." value="..."/>
-        ...
-    </display-params>
+<display-params>
+<param name="..." value="..."/>
+...
+</display-params>
 
-    <resources>
-        <ontology name="..." filepath="ONTO.json" />
-        ...
-    </resources>
+<resources>
+<ontology name="..." filepath="ONTO.json" />
+...
+</resources>
 </alvisir-ui-config>
 ```
 
-<a name="23-alvisir-search" />
+<a name="61-alvisir-search" />
 
 ## `alvisir-search` (mandatory)
 
@@ -65,132 +65,132 @@ Specify the [[Search configuration]] file.
 
 If the value is a relative path, then it will be resolved from the directory where this Web UI configuration file was found.
 
-<a name="29-alternate-stylesheet" />
+<a name="69-alternate-stylesheet" />
 
 ## `alternate-stylesheet`
 
 Use the specified XSLT file as the stylesheet instead of the default one.
 
-<a name="33-extra-css" />
+<a name="75-extra-css" />
 
 ## `extra-css`
 
 Use the specified CSS file as additional CSS rules.
 
-<a name="37-display-params" />
+<a name="81-display-params" />
 
 ## `display-params`
 
 Display parameters set display details.
 
-<a name="41-logo-png-path" />
+<a name="87-logo-png-path" />
 
 ### `logo-png-path`
 
 The logo file.
 This file should be a 293x120 PNG image.
 
-<a name="43-background-jgp-path" />
+<a name="94-background-jgp-path" />
 
 ### `background-jgp-path`
 
 Middle background file.
 This file should be a 8x201 JPEG image.
 
-<a name="45-background-left-jgp-path" />
+<a name="101-background-left-jgp-path" />
 
 ### `background-left-jgp-path`
 
 Left background file.
 This file should be a 417x201 JPEG image.
 
-<a name="47-background-right-jgp-path" />
+<a name="108-background-right-jgp-path" />
 
 ### `background-right-jgp-path`
 
 Right background file.
 This file should be a 1181x201 JPEG image.
 
-<a name="49-cheatsheet-html-path" />
+<a name="115-cheatsheet-html-path" />
 
 ### `cheatsheet-html-path`
 
 Cheat sheet contents.
 This file must be an HTML file with a single `div` element.
 
-<a name="51-title" />
+<a name="122-title" />
 
 ### `title`
 
 Page title of the search engine page.
 
-<a name="53-copyright-owner" />
+<a name="128-copyright-owner" />
 
 ### `copyright-owner`
 
 Copyright owner.
 
-<a name="55-copyright-years" />
+<a name="134-copyright-years" />
 
 ### `copyright-years`
 
 Copyright years.
 
-<a name="57-about-url" />
+<a name="140-about-url" />
 
 ### `about-url`
 
 Copyright link URL.
 
-<a name="59-search-button-text" />
+<a name="146-search-button-text" />
 
 ### `search-button-text`
 
 Search button text.
 
-<a name="61-onto-names" />
+<a name="152-onto-names" />
 
 ### `onto-names`
 
 Names of ontologies separated by commas.
 
-<a name="63-subpaths-header" />
+<a name="158-subpaths-header" />
 
 ### `subpaths-header`
 
 Title of the explanation sub-paths list.
 
-<a name="65-synonyms-header" />
+<a name="164-synonyms-header" />
 
 ### `synonyms-header`
 
 Title of the explanation synonyms list.
 
-<a name="67-title-field" />
+<a name="170-title-field" />
 
 ### `title-field`
 
 Field to extract for the response document title.
 
-<a name="71-title-url-prefix" />
+<a name="176-title-url-prefix" />
 
 ### `title-url-prefix`
 
 Prefix of the URL of the response document link.
 
-<a name="69-title-url-field" />
+<a name="182-title-url-field" />
 
 ### `title-url-field`
 
 Field to extract for the suffix of the URL of the response document link.
 
-<a name="75-doc-field_N-header" />
+<a name="188-doc-field_N-header" />
 
 ### `doc-field_N-header`
 
 Header of the response document N<sup>th</sup> field slot.
 
-<a name="73-doc-field_N" />
+<a name="194-doc-field_N" />
 
 ### `doc-field_N`
 
@@ -204,41 +204,41 @@ The slots are presented as such:
 4. Abstract or body
 5. Abstract or body
 
-<a name="77-outlink_N-image" />
+<a name="208-outlink_N-image" />
 
 ### `outlink_N-image`
 
 Icon for the N<sup>th</sup> link of the response document.
 
-<a name="79-outlink_N-hint" />
+<a name="214-outlink_N-hint" />
 
 ### `outlink_N-hint`
 
 Tool tip contents for the N<sup>th</sup> link of the response document.
 
-<a name="83-outlink_N-url-prefix" />
+<a name="220-outlink_N-url-prefix" />
 
 ### `outlink_N-url-prefix`
 
 URL prefix for the N<sup>th</sup> link of the response document.
 
-<a name="81-outlink_N-url-field" />
+<a name="226-outlink_N-url-field" />
 
 ### `outlink_N-url-field`
 
 Field to extract for the URL suffix for the N<sup>th</sup> link of the response document.
 
-<a name="85-doc-score-header" />
+<a name="232-doc-score-header" />
 
 ### `doc-score-header`
 
 Header for the response document relevance score.
 
-<a name="87-resources" />
+<a name="238-resources" />
 
 ## `resources`
 
-<a name="89-ontology" />
+<a name="242-ontology" />
 
 ### `ontology`
 

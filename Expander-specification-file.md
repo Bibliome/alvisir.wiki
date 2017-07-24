@@ -1,3 +1,5 @@
+## Intro
+
 The expander specification file is an XML file that specifies how to build the expander index for a search engine.
 The expander index is built using the `alvisir-index-expander` command installed with AlvisIR:
 

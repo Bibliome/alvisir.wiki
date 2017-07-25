@@ -1,25 +1,30 @@
 ## Table of Contents
 
-> * [Intro](#0-Intro)
-> * [`indexDir`](#23-indexDir)
-> * [`tokenPositionGap`](#28-tokenPositionGap)
-> * [`fieldNames`](#34-fieldNames)
-> * [`relations`](#39-relations)
-> * [`propertyKeys`](#45-propertyKeys)
-> * [`documents`](#50-documents)
->   * [`instances`](#61-instances)
->   * [`fields`](#69-fields)
->     * [`normalization`](#91-normalization)
->     * [`instances`](#97-instances)
->     * [`field-name`](#105-field-name)
->     * [`field-value`](#113-field-value)
->     * [`tokens`](#122-tokens)
->     * [`annotations`](#130-annotations)
->       * [`instances`](#151-instances)
->     * [`keyword`](#160-keyword)
+> * [Intro](#28-Intro)
+> * [`indexDir`](#53-indexDir)
+> * [`tokenPositionGap`](#60-tokenPositionGap)
+> * [`fieldNames`](#68-fieldNames)
+> * [`relations`](#75-relations)
+> * [`propertyKeys`](#83-propertyKeys)
+> * [`documents`](#90-documents)
+>   * [`instances`](#103-instances)
+>   * [`fields`](#113-fields)
+>     * [`normalization`](#137-normalization)
+>     * [`instances`](#145-instances)
+>     * [`field-name`](#155-field-name)
+>     * [`field-value`](#165-field-value)
+>     * [`tokens`](#176-tokens)
+>     * [`annotations`](#186-annotations)
+>       * [`instances`](#209-instances)
+>       * [`identifier`](#220-identifier)
+>       * [`text`](#229-text)
+>       * [`fragments`](#242-fragments)
+>       * [`arguments`](#265-arguments)
+>       * [`properties`](#283-properties)
+>     * [`keyword`](#304-keyword)
 </toc>
 
-<a name="0-Intro" />
+<a name="28-Intro" />
 
 ## Intro
 
@@ -44,14 +49,14 @@ Index documents annotated with [AlvisNLP/ML](https://github.com/Bibliome/alvisnl
 </alvisnlp-plan>
 ```
 
-<a name="23-indexDir" />
+<a name="53-indexDir" />
 
 ## `indexDir` (mandatory)
 
 Path to the directory where the index will be written.
 Any previously index in this directory will be cleared.
 
-<a name="28-tokenPositionGap" />
+<a name="60-tokenPositionGap" />
 
 ## `tokenPositionGap` (optional)
 
@@ -59,14 +64,14 @@ Estimated annotation density.
 By default this parameter has a value of `256`.
 If indexing fails, try raising this value.
 
-<a name="34-fieldNames" />
+<a name="68-fieldNames" />
 
 ## `fieldNames` (mandatory)
 
 Name of all indexed and stored field, separated by commas.
 Fields with a name that is not included in this list will not be indexed.
 
-<a name="39-relations" />
+<a name="75-relations" />
 
 ## `relations` (optional)
 
@@ -74,14 +79,14 @@ Name of all indexed relations and their arguments.
 Relations with a name that is not included in this list will not be indexed.
 Relations with arguments that do not match this property will not be indexed.
 
-<a name="45-propertyKeys" />
+<a name="83-propertyKeys" />
 
 ## `propertyKeys` (optional)
 
 Name of all indexed token properties.
 Properties with a name that is not included in this list will not be stored.
 
-<a name="50-documents" />
+<a name="90-documents" />
 
 ## `documents` (mandatory)
 
@@ -94,7 +99,7 @@ Properties with a name that is not included in this list will not be stored.
     ...
 ```
 
-<a name="61-instances" />
+<a name="103-instances" />
 
 ### `instances` (optional)
 
@@ -104,7 +109,7 @@ Each element is indexed as a document.
 By default this expression is `documents`, meaning all documents in the corpus are indexed.
 In order to select certain documents, use an expression like `documents[COND]`.
 
-<a name="69-fields" />
+<a name="113-fields" />
 
 ### `fields` (mandatory)
 
@@ -128,7 +133,7 @@ At least one field specification is mandatory.
 </fields>
 ```
 
-<a name="91-normalization" />
+<a name="137-normalization" />
 
 #### `normalization` (optional)
 
@@ -136,7 +141,7 @@ At least one field specification is mandatory.
 
 By default the normalization is `case-folding,ascii-folding,english-stemming`.
 
-<a name="97-instances" />
+<a name="145-instances" />
 
 #### `instances` (optional)
 
@@ -146,7 +151,7 @@ Each element is indexed and stored as a field.
 By default this expression is `sections`, meaning all sections in the document are indexed.
 In order to select certain sections, use an expression like `sections[COND]`, or `sections:NAME`.
 
-<a name="105-field-name" />
+<a name="155-field-name" />
 
 #### `field-name` (optional)
 
@@ -156,7 +161,7 @@ The string result is the name of the field.
 By default this expression is `@name`, meaning the value of the feature `name`.
 In order to give the same name to all fields in this field specification, use a string literal like `"..."`.
 
-<a name="113-field-value" />
+<a name="165-field-value" />
 
 #### `field-value` (optional)
 
@@ -167,7 +172,7 @@ By default this expression is `contents`, meaning the contents of the section.
 
 **Setting this property is not recommended, unless using the `keyword` property.**
 
-<a name="122-tokens" />
+<a name="176-tokens" />
 
 #### `tokens` (optional)
 
@@ -177,7 +182,7 @@ By default the base tokens are annotations in the `words` layer, using their coo
 
 **Setting this property is not recommended.**
 
-<a name="130-annotations" />
+<a name="186-annotations" />
 
 #### `annotations` (optional)
 
@@ -200,7 +205,7 @@ Specify the annotations to index.
 </annotations>
 ```
 
-<a name="151-instances" />
+<a name="209-instances" />
 
 ##### `instances` (mandatory)
 
@@ -211,12 +216,16 @@ In order to select annotations in a layer, use an expression like `layer:NAME`.
 
 In order to select tuples in a relation, use an expression like `relations:REL.tuples`.
 
+<a name="220-identifier" />
+
 ##### `identifier` (optional)
 
 An [Expression](https://github.com/Bibliome/alvisnlp/wiki/Element-expression-examples) evaluated from the annotation element as a string.
 The result is used as the token's identifier.
 
 By default the identifier is `id:unique`, a generated identifier unique for the element.
+
+<a name="229-text" />
 
 ##### `text` (optional)
 
@@ -228,6 +237,8 @@ By default the identifier is `@form`, which means the annotation surface form.
 In order to work properly in the search engine, the following form is recommended: `"{entitytype}" ^ @id`.
 `entitytype` is the type of entity, and `id` the feature containing the entity concept identifier.
 If concepts are organized in a hierarchy, then this feature should be the path from the root concept to the entity concept (do not forget to append the separator at the end).
+
+<a name="242-fragments" />
 
 ##### `fragments` (options)
 
@@ -250,6 +261,8 @@ They represent the position of the fragment in the field contents.
 
 By default they are `start` and `end`, the annotation coordinates.
 
+<a name="265-arguments" />
+
 ##### `arguments` (optional)
 
 ```xml
@@ -265,6 +278,8 @@ The tags `arg1` and `arg2` must match exactly the argument names declared in the
 The values are [Expression](https://github.com/Bibliome/alvisnlp/wiki/Element-expression-examples) evaluated from the annotation element as a string.
 This string is the identifier of the indexed annotation that represents the argument.
 Usually it is `args:ROLE.id:unique`.
+
+<a name="283-properties" />
 
 ##### `properties` (optional)
 
@@ -285,7 +300,7 @@ This string is the value of the property.
 
 
 
-<a name="160-keyword" />
+<a name="304-keyword" />
 
 #### `keyword` (optional)
 

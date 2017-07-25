@@ -211,6 +211,85 @@ In order to select annotations in a layer, use an expression like `layer:NAME`.
 
 In order to select tuples in a relation, use an expression like `relations:REL.tuples`.
 
+##### `identifier` (optional)
+
+An [Expression](https://github.com/Bibliome/alvisnlp/wiki/Element-expression-examples) evaluated from the annotation element as a string.
+The result is used as the token's identifier.
+
+By default the identifier is `id:unique`, a generated identifier unique for the element.
+
+##### `text` (optional)
+
+An [Expression](https://github.com/Bibliome/alvisnlp/wiki/Element-expression-examples) evaluated from the annotation element as a string.
+The result is used as the token's value; this is the text that will be effectively indexed.
+
+By default the identifier is `@form`, which means the annotation surface form.
+
+In order to work properly in the search engine, the following form is recommended: `"{entitytype}" ^ @id`.
+`entitytype` is the type of entity, and `id` the feature containing the entity concept identifier.
+If concepts are organized in a hierarchy, then this feature should be the path from the root concept to the entity concept (do not forget to append the separator at the end).
+
+##### `fragments` (options)
+
+```xml
+<fragments>
+    <instances>...</instances>
+    <start>...</start>
+    <end>...</end>
+</fragment>
+```
+
+`instances` is an [Expression](https://github.com/Bibliome/alvisnlp/wiki/Element-expression-examples) evaluated from the annotation element as a list of elements.
+Each result element represents a fragment in the text.
+
+By default `instances` is `$`, meaning a single fragment represented by the annotation element itself.
+If the indexed annotation element is represented as a tuple, then set `instances` to `sort:ival(args, start)`, the tuple arguments ordered by occurrence in the text.
+
+`start` and `end` are expressions evaluated from the fragment element as numbers.
+They represent the position of the fragment in the field contents.
+
+By default they are `start` and `end`, the annotation coordinates.
+
+##### `arguments` (optional)
+
+```xml
+<arguments>
+    <arg1>...</arg1>
+    <arg2>...</arg2>
+</arguments>
+```
+
+Specify the relation arguments if this annotation represents a relation.
+The tags `arg1` and `arg2` must match exactly the argument names declared in the parameter [`relations`](#XXX).
+
+The values are [Expression](https://github.com/Bibliome/alvisnlp/wiki/Element-expression-examples) evaluated from the annotation element as a string.
+This string is the identifier of the indexed annotation that represents the argument.
+Usually it is `args:ROLE.id:unique`.
+
+##### `properties` (optional)
+
+```xml
+<properties>
+    <key1>...</key1>
+    <key2>...</key2>
+    ...
+</properties>
+```
+
+Specify the annotation properties, if any.
+The tags `key1`, `key2`, etc. must match exactly the argument names declared in the parameter [`propertyKeys`](#XXX).
+
+The values are [Expression](https://github.com/Bibliome/alvisnlp/wiki/Element-expression-examples) evaluated from the annotation element as a string.
+This string is the value of the property.
+
+
+
+
 <a name="160-keyword" />
 
 #### `keyword` (optional)
+
+An [Expression](https://github.com/Bibliome/alvisnlp/wiki/Element-expression-examples) evaluated from the field element as a string.
+The field will contain a single token specified by this expression.
+
+Keyword fields are useful for storing information about the document that may be retrieved but not necessarily indexed and queried.

@@ -5,7 +5,7 @@
 * [[UI Quick Help]]
 * [[Query Syntax]]
 
-### Configuration
+### Search engine configuration
 
 * [[Expander specification file]]
 * [[Search configuration]]

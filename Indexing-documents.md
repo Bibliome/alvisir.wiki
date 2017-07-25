@@ -273,7 +273,7 @@ By default they are `start` and `end`, the annotation coordinates.
 ```
 
 Specify the relation arguments if this annotation represents a relation.
-The tags `arg1` and `arg2` must match exactly the argument names declared in the parameter [`relations`](#XXX).
+The tags `arg1` and `arg2` must match exactly the argument names declared in the parameter [`relations`](#75-relations).
 
 The values are [Expression](https://github.com/Bibliome/alvisnlp/wiki/Element-expression-examples) evaluated from the annotation element as a string.
 This string is the identifier of the indexed annotation that represents the argument.
@@ -292,7 +292,7 @@ Usually it is `args:ROLE.id:unique`.
 ```
 
 Specify the annotation properties, if any.
-The tags `key1`, `key2`, etc. must match exactly the argument names declared in the parameter [`propertyKeys`](#XXX).
+The tags `key1`, `key2`, etc. must match exactly the argument names declared in the parameter [`propertyKeys`](#83-propertyKeys).
 
 The values are [Expression](https://github.com/Bibliome/alvisnlp/wiki/Element-expression-examples) evaluated from the annotation element as a string.
 This string is the value of the property.

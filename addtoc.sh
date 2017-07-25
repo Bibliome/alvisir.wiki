@@ -1,6 +1,6 @@
 #!/bin/bash
 
-MDSRC="Search-configuration.md Query-Syntax.md Web-UI-configuration.md Expander-specification-file.md"
+MDSRC="Search-configuration.md Query-Syntax.md Web-UI-configuration.md Expander-specification-file.md Indexing-documents.md"
 
 for f in $MDSRC;
 do

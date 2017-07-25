@@ -1,37 +1,37 @@
 ## Table of Contents
 
-> * [Intro](#0-Intro)
-> * [Compound](#15-Compound)
-> * [OBO resource](#34-OBO-resource)
->   * [`normalization`](#51-normalization)
->   * [`source`](#58-source)
->   * [`type`](#63-type)
->   * [`prefix`](#69-prefix)
->   * [`property`](#75-property)
->   * [`json-property`](#80-json-property)
-> * [Sorted vertical resource](#86-Sorted-vertical-resource)
->   * [`normalization`](#119-normalization)
->   * [`source`](#126-source)
->   * [`type` and `type-column`](#131-type-and-type-column)
->   * [`prefix`](#142-prefix)
->   * [`suffix`](#148-suffix)
->   * [`synonym`](#154-synonym)
->   * [`canonical`](#160-canonical)
->   * [`label`](#166-label)
->   * [`property`](#172-property)
-> * [Horizontal resource](#177-Horizontal-resource)
->   * [`normalization`](#208-normalization)
->   * [`source`](#215-source)
->   * [`type` and `type-column`](#220-type-and-type-column)
->   * [`prefix`](#231-prefix)
->   * [`suffix`](#237-suffix)
->   * [`first-synonym`](#243-first-synonym)
->   * [`canonical`](#249-canonical)
->   * [`label`](#255-label)
->   * [`property`](#261-property)
+> * [Intro](#35-Intro)
+> * [Compound](#52-Compound)
+> * [OBO resource](#73-OBO-resource)
+>   * [`normalization`](#92-normalization)
+>   * [`source`](#101-source)
+>   * [`type`](#108-type)
+>   * [`prefix`](#116-prefix)
+>   * [`property`](#124-property)
+>   * [`json-property`](#131-json-property)
+> * [Sorted vertical resource](#139-Sorted-vertical-resource)
+>   * [`normalization`](#174-normalization)
+>   * [`source`](#183-source)
+>   * [`type` and `type-column`](#190-type-and-type-column)
+>   * [`prefix`](#203-prefix)
+>   * [`suffix`](#211-suffix)
+>   * [`synonym`](#219-synonym)
+>   * [`canonical`](#227-canonical)
+>   * [`label`](#235-label)
+>   * [`property`](#243-property)
+> * [Horizontal resource](#250-Horizontal-resource)
+>   * [`normalization`](#284-normalization)
+>   * [`source`](#293-source)
+>   * [`type` and `type-column`](#300-type-and-type-column)
+>   * [`prefix`](#313-prefix)
+>   * [`suffix`](#321-suffix)
+>   * [`first-synonym`](#329-first-synonym)
+>   * [`canonical`](#337-canonical)
+>   * [`label`](#345-label)
+>   * [`property`](#353-property)
 </toc>
 
-<a name="0-Intro" />
+<a name="35-Intro" />
 
 ## Intro
 
@@ -48,7 +48,7 @@ Any previous index in this directory is cleared.
 `SPEC.xml` is the expander specification file.
 The top tag indicated the type of resource, each type has different set of properties.
 
-<a name="15-Compound" />
+<a name="52-Compound" />
 
 ## Compound
 
@@ -69,7 +69,7 @@ Use a compound expander if you have several expansion types.
 
 Each sub-element indicates a resource to include in the expander.
 
-<a name="34-OBO-resource" />
+<a name="73-OBO-resource" />
 
 ## OBO resource
 
@@ -88,7 +88,7 @@ Each sub-element indicates a resource to include in the expander.
 </obo>
 ```
 
-<a name="51-normalization" />
+<a name="92-normalization" />
 
 ### `normalization` (optional)
 
@@ -97,14 +97,14 @@ Normalization filters are described in the [Search configuration](https://github
 
 The default normalization filter is `lowercase,ascii,english-stemming`.
 
-<a name="58-source" />
+<a name="101-source" />
 
 ### `source` (mandatory)
 
 The OBO file containing the ontology.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="63-type" />
+<a name="108-type" />
 
 ### `type` (mandatory)
 
@@ -112,7 +112,7 @@ Type of the expansion.
 This type can be referenced in the [Search configuration](https://github.com/Bibliome/alvisir/wiki/Search-configuration#172-Mandatory-fields).
 This property can be set either as an attribute or as a sub-element.
 
-<a name="69-prefix" />
+<a name="116-prefix" />
 
 ### `prefix` (optional)
 
@@ -120,14 +120,14 @@ Prefix to add to expanded query terms.
 Usually the prefix takes the form `{entitytype}`.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="75-property" />
+<a name="124-property" />
 
 ### `property` (optional)
 
 Stores a property in the expander index with the specified name.
 Several properties can be stored.
 
-<a name="80-json-property" />
+<a name="131-json-property" />
 
 ### `json-property` (optional)
 
@@ -135,7 +135,7 @@ Store the ontology sub-tree `root-id` in JSON format as a property.
 The contents of the element is the property name.
 This property can be referenced in the [Web UI configuration](XXX).
 
-<a name="86-Sorted-vertical-resource" />
+<a name="139-Sorted-vertical-resource" />
 
 ## Sorted vertical resource
 
@@ -170,7 +170,7 @@ The synonym, the label and the identifier are contained each in one specific col
 </sorted-vertical>
 ```
 
-<a name="119-normalization" />
+<a name="174-normalization" />
 
 ### `normalization` (optional)
 
@@ -179,14 +179,14 @@ Normalization filters are described in the [Search configuration](https://github
 
 The default normalization filter is `lowercase,ascii,english-stemming`.
 
-<a name="126-source" />
+<a name="183-source" />
 
 ### `source` (mandatory)
 
 The sorted vertical tabular file containing the terms.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="131-type-and-type-column" />
+<a name="190-type-and-type-column" />
 
 ### `type` and `type-column` (mandatory)
 
@@ -199,7 +199,7 @@ It is mandatory to set one of the two properties.
 If `type` is set, then all labels are of the same type.
 Otherwise each label is of type the value of the column specified by `type-column`.
 
-<a name="142-prefix" />
+<a name="203-prefix" />
 
 ### `prefix` (optional)
 
@@ -207,7 +207,7 @@ Prefix to add to expanded query terms.
 Usually the prefix takes the form `{entitytype}`.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="148-suffix" />
+<a name="211-suffix" />
 
 ### `suffix` (optional)
 
@@ -215,7 +215,7 @@ Suffix to add to expanded query terms.
 Usually the suffix is used in path expansions to append the separator (*e.g.* `,`).
 This property can be set either as an attribute or as a sub-element.
 
-<a name="154-synonym" />
+<a name="219-synonym" />
 
 ### `synonym` (optional)
 
@@ -223,7 +223,7 @@ Column that contains the synonym.
 By default, the synonym colum is `0`.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="160-canonical" />
+<a name="227-canonical" />
 
 ### `canonical` (optional)
 
@@ -231,7 +231,7 @@ Column that contains the canonical form (identifier).
 By default, the synonym colum is `1`.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="166-label" />
+<a name="235-label" />
 
 ### `label` (optional)
 
@@ -239,14 +239,14 @@ Column that contains the label.
 By default, the synonym colum is `2`.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="172-property" />
+<a name="243-property" />
 
 ### `property` (optional)
 
 Stores a property in the expander index with the specified name.
 Several properties can be stored.
 
-<a name="177-Horizontal-resource" />
+<a name="250-Horizontal-resource" />
 
 ## Horizontal resource
 
@@ -280,7 +280,7 @@ All synonyms of a term are contained in the last columns.
 </sorted-horizontal>
 ```
 
-<a name="208-normalization" />
+<a name="284-normalization" />
 
 ### `normalization` (optional)
 
@@ -289,14 +289,14 @@ Normalization filters are described in the [Search configuration](https://github
 
 The default normalization filter is `lowercase,ascii,english-stemming`.
 
-<a name="215-source" />
+<a name="293-source" />
 
 ### `source` (mandatory)
 
 The horizontal tabular file containing the terms.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="220-type-and-type-column" />
+<a name="300-type-and-type-column" />
 
 ### `type` and `type-column` (mandatory)
 
@@ -309,7 +309,7 @@ It is mandatory to set one of the two properties.
 If `type` is set, then all labels are of the same type.
 Otherwise each label is of type the value of the column specified by `type-column`.
 
-<a name="231-prefix" />
+<a name="313-prefix" />
 
 ### `prefix` (optional)
 
@@ -317,7 +317,7 @@ Prefix to add to expanded query terms.
 Usually the prefix takes the form `{entitytype}`.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="237-suffix" />
+<a name="321-suffix" />
 
 ### `suffix` (optional)
 
@@ -325,7 +325,7 @@ Suffix to add to expanded query terms.
 Usually the suffix is used in path expansions to append the separator (*e.g.* `,`).
 This property can be set either as an attribute or as a sub-element.
 
-<a name="243-first-synonym" />
+<a name="329-first-synonym" />
 
 ### `first-synonym` (optional)
 
@@ -333,7 +333,7 @@ Column that contains the first synonym, the remaining columns until the last are
 By default, the synonym colum is `3`.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="249-canonical" />
+<a name="337-canonical" />
 
 ### `canonical` (optional)
 
@@ -341,7 +341,7 @@ Column that contains the canonical form (identifier).
 By default, the synonym colum is `1`.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="255-label" />
+<a name="345-label" />
 
 ### `label` (optional)
 
@@ -349,7 +349,7 @@ Column that contains the label.
 By default, the synonym colum is `2`.
 This property can be set either as an attribute or as a sub-element.
 
-<a name="261-property" />
+<a name="353-property" />
 
 ### `property` (optional)
 

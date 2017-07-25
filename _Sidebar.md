@@ -1,6 +1,6 @@
 ### [[Home]]
 
-### Help
+### User help
 
 * [[UI Quick Help]]
 * [[Query Syntax]]

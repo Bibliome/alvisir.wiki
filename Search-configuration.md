@@ -1,43 +1,44 @@
 ## Table of Contents
 
-> * [File structure](#41-File-structure)
-> * [General properties](#73-General-properties)
->   * [`index`](#86-index)
->   * [`expander-index`](#94-expander-index)
->   * [`default-field`](#104-default-field)
->   * [`query-expansion`](#110-query-expansion)
-> * [Field aliases](#119-Field-aliases)
-> * [Normalization filters](#135-Normalization-filters)
-> * [Field fragments](#156-Field-fragments)
-> * [Mandatory fields](#172-Mandatory-fields)
-> * [Expansions](#182-Expansions)
-> * [Facets](#197-Facets)
->   * [`name`](#249-name)
->   * [`field`](#255-field)
->   * [`term-prefix`](#261-term-prefix)
->   * [Facet label properties](#267-Facet-label-properties)
->     * [`regexp` and `group`](#273-regexp-and-group)
->     * [`capitalize`](#285-capitalize)
->     * [`upper-case`](#291-upper-case)
->     * [`lower-case`](#297-lower-case)
->   * [Query refinement properties](#303-Query-refinement-properties)
->     * [`query-type`](#309-query-type)
->     * [`query-field`](#321-query-field)
->     * [`label-query`](#327-label-query)
->   * [Facet list properties](#334-Facet-list-properties)
->     * [`sort`](#338-sort)
->     * [`cutoff`](#350-cutoff)
->     * [`max-facets`](#358-max-facets)
-> * [Search counts](#365-Search-counts)
->   * [`facets`](#376-facets)
->   * [`snippets`](#383-snippets)
+> * [File structure](#File-structure-1)
+> * [General properties](#General-properties-1)
+>   * [`index`](#index-1)
+>   * [`expander-index`](#expander-index-1)
+>   * [`default-field`](#default-field-1)
+>   * [`query-expansion`](#query-expansion-1)
+> * [Field aliases](#Field-aliases-1)
+> * [Normalization filters](#Normalization-filters-1)
+> * [Field fragments](#Field-fragments-1)
+> * [Mandatory fields](#Mandatory-fields-1)
+> * [Expansions](#Expansions-1)
+> * [Facets](#Facets-1)
+>   * [`name`](#name-1)
+>   * [`field`](#field-1)
+>   * [`term-prefix`](#term-prefix-1)
+>   * [Facet label properties](#Facet-label-properties-1)
+>     * [`regexp` and `group`](#regexp-and-group-1)
+>     * [`capitalize`](#capitalize-1)
+>     * [`upper-case`](#upper-case-1)
+>     * [`lower-case`](#lower-case-1)
+>   * [Query refinement properties](#Query-refinement-properties-1)
+>     * [`query-type`](#query-type-1)
+>     * [`query-field`](#query-field-1)
+>     * [`label-query`](#label-query-1)
+>   * [Facet list properties](#Facet-list-properties-1)
+>     * [`sort`](#sort-1)
+>     * [`cutoff`](#cutoff-1)
+>     * [`max-facets`](#max-facets-1)
+> * [Search counts](#Search-counts-1)
+>   * [`facets`](#facets-1)
+>   * [`snippets`](#snippets-1)
 </toc>
 
 
 
 
 
-<a name="41-File-structure" />
+
+<a name="File-structure-1" />
 
 ## File structure
 
@@ -69,7 +70,8 @@
 </alvisir-search>
 ```
 
-<a name="73-General-properties" />
+
+<a name="General-properties-1" />
 
 ## General properties
 
@@ -82,7 +84,8 @@
 >
 ```
 
-<a name="86-index" />
+
+<a name="index-1" />
 
 ### `index` (mandatory)
 
@@ -90,7 +93,8 @@ Path to the *AlvisIR* index directory. This index must have been created with Al
 
 If the path is relative, it will be resolved from the directory where the search configuration file was read.
 
-<a name="94-expander-index" />
+
+<a name="expander-index-1" />
 
 ### `expander-index` (optional)
 
@@ -100,13 +104,15 @@ If the path is relative, it will be resolved from the directory where the search
 
 If this property is not specified, the queries will not be expanded.
 
-<a name="104-default-field" />
+
+<a name="default-field-1" />
 
 ### `default-field` (mandatory)
 
 Default query fields. Terms without a field qualifier will be searched in the specified default field.
 
-<a name="110-query-expansion" />
+
+<a name="query-expansion-1" />
 
 ### `query-expansion` (optional)
 
@@ -115,7 +121,8 @@ Query expansion method. This property accepts two values:
 * `basic`: each term and each phrase are expanded individually.
 * `advanced`: term sequences are expanded, phrases are never expanded.
 
-<a name="119-Field-aliases" />
+
+<a name="Field-aliases-1" />
 
 ## Field aliases
 
@@ -131,7 +138,8 @@ Declare the field alias `ALIAS`. `ALIAS` will be treated as a field in queries a
 
 `FIELD1`, `FIELD2`, ... must be indexed fields. A search for a term in a `ALIAS` is equivalent to a search of this term in either `FIELD1`, `FIELD2`, ...
 
-<a name="135-Normalization-filters" />
+
+<a name="Normalization-filters-1" />
 
 ## Normalization filters
 
@@ -152,7 +160,8 @@ The normalization filter is applied for terms and phrases for the specified fiel
 
 Several consecutive filters are specified by separating them with commas (`,`).
 
-<a name="156-Field-fragments" />
+
+<a name="Field-fragments-1" />
 
 ## Field fragments
 
@@ -168,7 +177,8 @@ Specify which how to build the snippet fragments for the specified field or alia
 * `whole`: build a single fragment with the whole contents of the field.
 * `sentence`: build fragments that respect sentence boundaries, in this case `SENT` specifies the token that indicates a sentence boundary.
 
-<a name="172-Mandatory-fields" />
+
+<a name="Mandatory-fields-1" />
 
 ## Mandatory fields
 
@@ -178,7 +188,8 @@ Specify which how to build the snippet fragments for the specified field or alia
 
 Always return a fragment from the specified field, even if it does not contain a search term. Mandatory fields fragments always contain the whole field contents (overrides `field-fragments`).
 
-<a name="182-Expansions" />
+
+<a name="Expansions-1" />
 
 ## Expansions
 
@@ -193,7 +204,8 @@ Specify the expansion parameters for `TYPE` entities.
 * `term`: terms are expanded as entity canonical representations.
 * `path`: terms are expanded as concept paths, in this case `DEPTH` and `MAX` are used to limit the sub-concept listing in the explanation slot.
 
-<a name="197-Facets" />
+
+<a name="Facets-1" />
 
 ## Facets
 
@@ -245,31 +257,36 @@ Specify the expansion parameters for `TYPE` entities.
 
 `document-facet` produces facets for each document in the response set.
 
-<a name="249-name" />
+
+<a name="name-1" />
 
 ### `name` (mandatory)
 
 Name of the facet. The name is displayed on screen.
 
-<a name="255-field" />
+
+<a name="field-1" />
 
 ### `field` (mandatory)
 
 Field or alias from which to extract facet terms.
 
-<a name="261-term-prefix" />
+
+<a name="term-prefix-1" />
 
 ### `term-prefix` (mandatory)
 
 Prefix of terms to include in facet.
 
-<a name="267-Facet-label-properties" />
+
+<a name="Facet-label-properties-1" />
 
 ### Facet label properties (optional)
 
 These properties control the facet label.
 
-<a name="273-regexp-and-group" />
+
+<a name="regexp-and-group-1" />
 
 #### `regexp` and `group`
 
@@ -281,31 +298,36 @@ If the regular expression has no match in the term, then the term is used as is.
 If `regexp` is omitted, the label is the canonical form of the expansion of the facet term.
 If the expansion yields no result, then the facet label is equal to the facet term.
 
-<a name="285-capitalize" />
+
+<a name="capitalize-1" />
 
 #### `capitalize` (boolean)
 
 Capitalize the term.
 
-<a name="291-upper-case" />
+
+<a name="upper-case-1" />
 
 #### `upper-case` (boolean)
 
 Turn all characters into upper case.
 
-<a name="297-lower-case" />
+
+<a name="lower-case-1" />
 
 #### `lower-case` (boolean)
 
 Turn all characters into lower case.
 
-<a name="303-Query-refinement-properties" />
+
+<a name="Query-refinement-properties-1" />
 
 ### Query refinement properties
 
 These properties control how queries are refined when the facet is activated.
 
-<a name="309-query-type" />
+
+<a name="query-type-1" />
 
 #### `query-type` (optional)
 
@@ -317,24 +339,28 @@ Type of the query. This property accepts three values:
 
 If omitted, the default query type is `phrase`.
 
-<a name="321-query-field" />
+
+<a name="query-field-1" />
 
 #### `query-field` (mandatory)
 
 Field name or alias where the facet term is searched.
 
-<a name="327-label-query" />
+
+<a name="label-query-1" />
 
 #### `label-query` (boolean)
 
 Query with the facet label instead of the facet term.
 If omitted, then the refinement query uses the facet term.
 
-<a name="334-Facet-list-properties" />
+
+<a name="Facet-list-properties-1" />
 
 ### Facet list properties
 
-<a name="338-sort" />
+
+<a name="sort-1" />
 
 #### `sort` (optional)
 
@@ -346,7 +372,8 @@ This property accepts two values:
 
 If omitted, the default sort criterion is `term`.
 
-<a name="350-cutoff" />
+
+<a name="cutoff-1" />
 
 #### `cutoff` (number, optional)
 
@@ -354,14 +381,16 @@ Exclude facet terms with lower count than this property.
 The count is specified by `sort`.
 IF omitted the lowest count is `0`.
 
-<a name="358-max-facets" />
+
+<a name="max-facets-1" />
 
 #### `max-facets` (number, optional)
 
 Only include the number of facet terms specified by this property.
 If omitted, the number of facet terms is unlimited.
 
-<a name="365-Search-counts" />
+
+<a name="Search-counts-1" />
 
 ## Search counts (optional)
 
@@ -372,14 +401,16 @@ If omitted, the number of facet terms is unlimited.
 />
 ```
 
-<a name="376-facets" />
+
+<a name="facets-1" />
 
 ### `facets` (number)
 
 Number of documents to scan for global facets.
 If omitted, then scan all documents in the response set: this is not recommended because it may slow down the response.
 
-<a name="383-snippets" />
+
+<a name="snippets-1" />
 
 ### `snippets` (number)
 

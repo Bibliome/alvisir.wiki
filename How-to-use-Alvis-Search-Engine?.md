@@ -2,8 +2,40 @@ The Alvis Search Engine searches terms in corpus about some biological entities,
 
 The following is an example of an application related to microbial biotopes. 
 
-1. The Alvis Search Engine searches terms in PubMed abstracts about microbial biotopes. 
-2. At this time, microbe, phenotype and habitats are labeled by the Alvis software. 
-3. It is different from classical search engine because it is a semantic search engine (the query interpretation can be consulted in the frame on the right)
-    If the query matches a term identified as a Microbe, Habitat or Phenotype, then it will be interpreted as such and the query will be extended to the children of the recognized concept
-    _e.g._ : _Listeria_ => it is a taxon, the engine will retrieve documents about _Listeria_ but also about its associated subspecies (_i.e. Listeria monocytogenes_ , _Listeria aquatica_...)
+1. Corpus: The Alvis Search Engine searches terms in PubMed abstracts about microbial biotopes. 
+2. Entities: At this time, Microbe, Phenotype and Habitat are labeled by the Alvis software. 
+3. Relations: At this time, 2 relations will be queryable by the Alvis software : 
+    * Lives_in  
+    * Exhibits_in
+4. It is different from classical search engine because it is a semantic search engine (the query interpretation can be consulted in the frame on the right)
+
+    1. If the query matches a term identified as a Microbe, Habitat or Phenotype, then it will be interpreted as such and the query will be extended to the children of the recognized concept
+
+        * _e.g._ :` _Listeria_` => it is a taxon, the engine will retrieve documents about _Listeria_ but also about its associated subspecies (_i.e. Listeria monocytogenes_ , _Listeria aquatica_...)
+
+        ![Alvis Search Engine with Listeria query](https://github.com/Bibliome/alvisir/blob/master/docs/alvisSElisteria.png)
+    2. If the query matches a term identified as a Habitat then the engine will also query the children of the identified concept in the ontology
+
+        * _e.g._: the `food` query will look for the main concept “food”, as well as for the sub-concepts “animal feed” and “food for human” and all their sub-concepts.
+
+        ![Alvis Search Engine with pathogen query](https://github.com/Bibliome/alvisir/blob/master/docs/AlvisSEfood.png)
+
+    3. If the query matches a term identified as a Phenotype then the engine will also query the children of the identified concept in the ontology
+
+        * _e.g._: the pathogen query will look for the main concept “pathogen”, as well as for the sub-concepts “animal pathogen”, "phytopatogen", "human pathogen" and “insect pathogen” .  
+        ![Alvis Search Engine with resistance query](https://github.com/Bibliome/alvisir/blob/master/docs/AlvisSEpathogen.png)
+
+    4. If the term does not match with a Microbe, Phenotype or Habitat concept, the search engine performs a “standard” search
+        * _e.g._: `resistance`  
+        * Note that the “standard” search uses text-mining tools by looking for word variations:  it is not a search by "exact match" or keywords, but a search based on the stem of the query words, _i.e._ for resistance, resistant, resisting...
+
+        ![Alvis Search Engine with resistance query](https://github.com/Bibliome/alvisir/blob/master/docs/AlvisSEresistance.png)
+
+5. The Alvis search engine uses a language to specify multicriteria searches (information about the language is displayed when clicking on the i next to the search bar)
+    1. If you query two terms like `penicillin` and `resistant` in the search bar, the search engine will look for the first term AND the second one
+        ![Alvis Search Engine with penicillin resistant query](https://github.com/Bibliome/alvisir/blob/master/docs/alvisSEpenicillinResistant.png)
+
+    2. The Alvis search engine also accepts queries composed with AND, OR and NOT
+        * `penicillin and resistant` returns the same results as `penicillin resistant`, and the same as `resistant and penicillin`
+        * `resistant or penicillin` returns : `penicillin and resistant` + `resistant` + `penicillin`
+        * `resistant not penicillin` returns documents that do not contain `penicillin` 

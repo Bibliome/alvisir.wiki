@@ -1,6 +1,6 @@
 The Alvis Search Engine searches terms in corpus about some biological entities, according to the use case. 
 
-**The following is an example of an application related to [Microbial Biotopes Search Engine](http://bibliome.jouy.inra.fr/demo/ontobiotope/alvisir2/webapi/search). **
+**The following is an example of an application related to [Microbial Biotopes Search Engine](http://bibliome.jouy.inra.fr/demo/ontobiotope/alvisir2/webapi/search).**
 
 1. Corpus: The Alvis Search Engine searches terms in PubMed abstracts about microbial biotopes. 
 2. Entities: At this time, Microbe, Phenotype and Habitat are labeled by the Alvis software. 

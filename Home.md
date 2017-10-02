@@ -2,7 +2,7 @@
 
 ### User help
 
-* [[Tutorial]]
+* [[How to use Alvis Search Engine?]]
 * [[UI Quick Help]]
 * [[Query Syntax]]
 

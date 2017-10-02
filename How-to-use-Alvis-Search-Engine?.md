@@ -11,7 +11,7 @@ The following is an example of an application related to microbial biotopes.
 
     1. If the query matches a term identified as a Microbe, Habitat or Phenotype, then it will be interpreted as such and the query will be extended to the children of the recognized concept
 
-        * _e.g._ :` _Listeria_` => it is a taxon, the engine will retrieve documents about _Listeria_ but also about its associated subspecies (_i.e. Listeria monocytogenes_ , _Listeria aquatica_...)
+        * _e.g._ :`Listeria` => it is a taxon, the engine will retrieve documents about _Listeria_ but also about its associated subspecies (_i.e. Listeria monocytogenes_ , _Listeria aquatica_...)
 
         ![Alvis Search Engine with Listeria query](https://github.com/Bibliome/alvisir/blob/master/docs/alvisSElisteria.png)
     2. If the query matches a term identified as a Habitat then the engine will also query the children of the identified concept in the ontology
@@ -39,3 +39,8 @@ The following is an example of an application related to microbial biotopes.
         * `penicillin and resistant` returns the same results as `penicillin resistant`, and the same as `resistant and penicillin`
         * `resistant or penicillin` returns : `penicillin and resistant` + `resistant` + `penicillin`
         * `resistant not penicillin` returns documents that do not contain `penicillin` 
+
+6. If you want to look for a term occurring closely after another term in the text, you can use the `term1 ~ NUMBER term2` expression, _e.g._ `resistant ~3 penicillin` where the Alvis search engine returns all the texts which have matched with the term _resistance_ AND with the term _penicillin_ located at 0 (overlapping) 1, 2 or 3 positions after the word _resistance_.
+
+    ![Alvis Search Engine with resistant ~ 3 penicillin query ](https://github.com/Bibliome/alvisir/blob/master/docs/AlvisSEresistant3penicillin.png)
+        * Note: `term1 ~0 term2` is an interesting request to discover the terms tagged by two different entities

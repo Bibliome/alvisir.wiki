@@ -35,7 +35,7 @@ The following is an example of an application related to microbial biotopes.
     1. If you query two terms like `penicillin` and `resistant` in the search bar, the search engine will look for the first term AND the second one
         ![Alvis Search Engine with penicillin resistant query](https://github.com/Bibliome/alvisir/blob/master/docs/alvisSEpenicillinResistant.png)
 
-    2. The Alvis search engine also accepts queries composed with AND, OR and NOT
+    2. The Alvis search engine also accepts queries composed with `AND`, `OR` and `NOT`
         * `penicillin and resistant` returns the same results as `penicillin resistant`, and the same as `resistant and penicillin`
         * `resistant or penicillin` returns : `penicillin and resistant` + `resistant` + `penicillin`
         * `resistant not penicillin` returns documents that do not contain `penicillin` 
@@ -43,4 +43,15 @@ The following is an example of an application related to microbial biotopes.
 6. If you want to look for a term occurring closely after another term in the text, you can use the `term1 ~ NUMBER term2` expression, _e.g._ `resistant ~3 penicillin` where the Alvis search engine returns all the texts which have matched with the term _resistance_ AND with the term _penicillin_ located at 0 (overlapping) 1, 2 or 3 positions after the word _resistance_.
 
     ![Alvis Search Engine with resistant ~ 3 penicillin query ](https://github.com/Bibliome/alvisir/blob/master/docs/AlvisSEresistant3penicillin.png)
-        * Note: `term1 ~0 term2` is an interesting request to discover the terms tagged by two different entities
+    * Note: `term1 ~0 term2` is an interesting request to discover the terms tagged by two different entities
+
+7. It is possible to query all entities identified as
+    * Microbes with the term `{taxon}*`
+        ![Alvis Search Engine with `{taxon}*` query ](https://github.com/Bibliome/alvisir/blob/master/docs/AlvisSEalltaxon.png)
+    * Habitats with the term `{habitat}*`
+        ![Alvis Search Engine with `{habitat}*` query ](https://github.com/Bibliome/alvisir/blob/master/docs/AlvisSEallhabitat.png)
+    * Phenotypes with the term `{phenotype}*`
+        ![Alvis Search Engine with `{phenotype}*`query ](https://github.com/Bibliome/alvisir/blob/master/docs/AlvisSEallphenotype.png)
+
+    1. Example of entities overlapping: `{taxon}* ~0 {phenotype}*`
+        ![Alvis Search Engine with `{taxon}* ~0 {phenotype}*` query ](https://github.com/Bibliome/alvisir/blob/master/docs/AlvisSEtaxonoverlappingPhenotype.png)

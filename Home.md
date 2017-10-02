@@ -2,6 +2,7 @@
 
 ### User help
 
+* [[Tutorial]]
 * [[UI Quick Help]]
 * [[Query Syntax]]
 

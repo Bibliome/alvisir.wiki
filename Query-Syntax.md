@@ -1,16 +1,17 @@
-## Table of Contents
+# Table of Contents
 
-> * [Single term](#28-Single-term)
-> * [Phrase](#42-Phrase)
-> * [Prefix](#54-Prefix)
-> * [And](#65-And)
-> * [Or](#78-Or)
-> * [Not](#87-Not)
-> * [Field selection](#98-Field-selection)
-> * [Lexical proximity](#110-Lexical-proximity)
-> * [Grouping](#122-Grouping)
-> * [Relations](#135-Relations)
-> * [Expansion inhibition](#150-Expansion-inhibition)
+>   * [Single term](#Single-term-1)
+>   * [Phrase](#Phrase-1)
+>   * [Prefix](#Prefix-1)
+>   * [And](#And-1)
+>   * [Or](#Or-1)
+>   * [Not](#Not-1)
+>   * [Field selection](#Field-selection-1)
+>   * [Lexical proximity](#Lexical-proximity-1)
+>   * [Grouping](#Grouping-1)
+>   * [Relations](#Relations-1)
+>   * [Expansion inhibition](#Expansion-inhibition-1)
+> * [Advanced mode](#Advanced-mode-1)
 </toc>
 
 
@@ -24,7 +25,9 @@
 
 
 
-<a name="28-Single-term" />
+
+
+<a name="Single-term-1" />
 
 ## Single term
 
@@ -38,7 +41,8 @@ sigma\(K\)
 * Characters that require backslash (`\`) escaping: `( ) [ ] ~ =` and space (` `).
 * any other character does not require escaping.
 
-<a name="42-Phrase" />
+
+<a name="Phrase-1" />
 
 ## Phrase
 
@@ -50,7 +54,8 @@ sigma\(K\)
 * Each phrase is **expanded as a whole**.
 * Retrieved documents contain all terms in the phrase one next to another in the specified order
 
-<a name="54-Prefix" />
+
+<a name="Prefix-1" />
 
 ## Prefix
 
@@ -61,7 +66,8 @@ pharma*
 
 * Prefixes are **not expanded**.
 
-<a name="65-And" />
+
+<a name="And-1" />
 
 ## And
 
@@ -74,7 +80,8 @@ obesity diabetes
 * Operator is case-insensitive.
 * Implicit operator between terms.
 
-<a name="78-Or" />
+
+<a name="Or-1" />
 
 ## Or
 
@@ -83,7 +90,8 @@ inhibition or activation
 diabete OR hypertension
 ```
 
-<a name="87-Not" />
+
+<a name="Not-1" />
 
 ## Not
 
@@ -94,7 +102,8 @@ diabetes NOT obesity
 
 * Not is a **binary operator**, left operand is mandatory.
 
-<a name="98-Field-selection" />
+
+<a name="Field-selection-1" />
 
 ## Field selection
 
@@ -106,7 +115,8 @@ kind=a1
 * The default field depends on the search engine instance.
 * Some search engine instances may define alias fields that concatenate other fields.
 
-<a name="110-Lexical-proximity" />
+
+<a name="Lexical-proximity-1" />
 
 ## Lexical proximity
 
@@ -118,7 +128,8 @@ particle ~5 diameter
 * Operands can be single terms, phrases or prefixes.
 * Field qualifiers are not allowed in `~N` operands.
 
-<a name="122-Grouping" />
+
+<a name="Grouping-1" />
 
 ## Grouping
 
@@ -131,7 +142,8 @@ particle ~5 diameter
 
 * Operator precedence without parentheses: `or` > `and` > `not` > `~N` = `~REL`
 
-<a name="135-Relations" />
+
+<a name="Relations-1" />
 
 ## Relations
 
@@ -146,7 +158,8 @@ lactobacillus lives in human
 * A single space may be inserted in the relation name.
 * Use a phrase query to search for documents that contain the name of the relation.
 
-<a name="150-Expansion-inhibition" />
+
+<a name="Expansion-inhibition-1" />
 
 ## Expansion inhibition
 
@@ -156,6 +169,8 @@ lactobacillus lives in human
 ```
 
 * Expansion is turned off between square brackets.
+
+<a name="Advanced-mode-1" />
 
 # Advanced mode
 

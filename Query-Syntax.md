@@ -156,3 +156,8 @@ lactobacillus lives in human
 ```
 
 * Expansion is turned off between square brackets.
+
+# Advanced mode
+
+* Double quotes inhibit expansion
+* Expansion through list of terms (longest wins)
